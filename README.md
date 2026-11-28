@@ -1,27 +1,51 @@
-# ASI-2026-Repo AulaViva
-# Alexander Baos
-# Jhon Zamora
-# Manuel Luna
+# AulaViva · Plataforma educativa con evaluaciones en línea
 
+**Arquitectura de Sistemas · UNIAJC · Grupo 1**
+Integrantes: Jhon Zamora -  Alexander Baos  Manuel Luna
+
+
+## Qué es
+
+Aplicación base (frontend, API y base de datos) que el grupo **ejecuta, segmenta en red, despliega en AWS y defiende**. El trabajo evaluado es la arquitectura, no la cantidad de código.
 
 ## Arquitectura candidata
 
-AulaViva se despliega en AWS. Un Application Load Balancer (HTTPS) reparte el
-tráfico entre varias réplicas de una API REST mínima, que escalan de forma
-**programada** para las franjas de examen (4 h de 168 h semanales). Los datos
-viven en RDS PostgreSQL, en una subred privada sin acceso desde internet; el
-material pesado va en S3 con URL prefirmada. Las integraciones con el sistema
-académico y el correo son asíncronas mediante SQS, y las respuestas se escriben
-de forma idempotente para que una respuesta enviada nunca se pierda. La
-infraestructura se define con Terraform y las métricas y alarmas se observan en
-CloudWatch.
+Un navegador entra por **Nginx**, el único componente con puerto publicado. Nginx sirve el frontend estático y reenvía `/api/` a una **API Node.js + Express** que vive en una red interna sin puertos publicados. La API escribe en **PostgreSQL 17**, que vive en otra red interna y guarda sus datos en un volumen. Las tres capas se separan con tres redes de Docker Compose (`publica`, `aplicacion`, `datos`), el equivalente a las tres capas de subredes de una VPC.
 
-Entorno local: `docker-compose.yml` levanta la API y PostgreSQL solo para
-pruebas antes de desplegar.
+En AWS corre en **una instancia EC2 `t3.micro` dentro de una VPC propia**, con un grupo de seguridad que solo abre HTTP (80) y SSH desde la IP del administrador. El mismo `docker-compose.yml` sirve en el portátil y en la nube.
 
-Documentación: [contexto](docs/contexto.md) ·
-[requerimientos](docs/requerimientos.md) ·
-[NFR y cálculo del pico](docs/requerimientos_no_funcionales.md) ·
-[preguntas problema](docs/pregunta_problema.md) · [ADR](docs/adr/) ·
-[C4 Nivel 3](docs/arquitectura/c4_nivel3.md) ·
-[Despliegue](docs/arquitectura/despliegue.md)
+El reto del proyecto es un **pico conocido de 4 h semanales de las 168 h**: se dimensiona para ese pico sin pagar capacidad alta toda la semana, y una inscripción confirmada nunca se pierde (ver ADR-0005 y ADR-0006).
+
+## Cómo ejecutarlo
+
+```bash
+cp .env.example .env        # cambie DB_PASSWORD
+docker compose up -d --build
+docker compose ps           # api y db en (healthy)
+```
+
+Abra http://localhost:8080. En EC2 se usa `PUERTO_WEB=80`. Guía completa: [MANUAL.md](MANUAL.md).
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [Contexto](docs/contexto.md) | El problema, quién lo sufre y qué pasa si el sistema cae |
+| [Requerimientos funcionales](docs/requerimientos.md) | Lo que hace la aplicación hoy |
+| [Requerimientos no funcionales](docs/rnf.md) | Ocho RNF cuantificados |
+| [Preguntas problema](docs/pregunta_problema.md) | Decisiones de diseño del dominio |
+| [C1 Contexto](docs/arquitectura/c1-contexto.md) · [C2 Contenedores](docs/arquitectura/c2-contenedores.md) · [C3 Componentes](docs/arquitectura/c3-componentes.md) | Diagramas C4 |
+| [Despliegue](docs/arquitectura/despliegue.md) · [Red](docs/arquitectura/red.md) | VPC, subredes, grupo de seguridad y redes de Docker |
+| [ADR](docs/adr/) | Registros de decisión |
+| [Evidencia de despliegue](docs/despliegue.md) | Capturas del taller en AWS |
+
+## Estructura
+
+```
+docker-compose.yml   .env.example   MANUAL.md
+src/web/   frontend estático
+src/api/   API Node.js + Express (Dockerfile multi-stage, usuario no root)
+src/db/    init.sql
+infra/nginx/nginx.conf   infra/nube/user-data.sh
+docs/      documentación y evidencias
+```

@@ -4,10 +4,6 @@
 Integrantes: Jhon Zamora -  Alexander Baos  Manuel Luna
 
 
-## Qué es
-
-Aplicación base (frontend, API y base de datos) que el grupo **ejecuta, segmenta en red, despliega en AWS y defiende**. El trabajo evaluado es la arquitectura, no la cantidad de código.
-
 ## Arquitectura candidata
 
 Un navegador entra por **Nginx**, el único componente con puerto publicado. Nginx sirve el frontend estático y reenvía `/api/` a una **API Node.js + Express** que vive en una red interna sin puertos publicados. La API escribe en **PostgreSQL 17**, que vive en otra red interna y guarda sus datos en un volumen. Las tres capas se separan con tres redes de Docker Compose (`publica`, `aplicacion`, `datos`), el equivalente a las tres capas de subredes de una VPC.
@@ -39,13 +35,3 @@ Abra http://localhost:8080. En EC2 se usa `PUERTO_WEB=80`. Guía completa: [MANU
 | [ADR](docs/adr/) | Registros de decisión |
 | [Evidencia de despliegue](docs/despliegue.md) | Capturas del taller en AWS |
 
-## Estructura
-
-```
-docker-compose.yml   .env.example   MANUAL.md
-src/web/   frontend estático
-src/api/   API Node.js + Express (Dockerfile multi-stage, usuario no root)
-src/db/    init.sql
-infra/nginx/nginx.conf   infra/nube/user-data.sh
-docs/      documentación y evidencias
-```

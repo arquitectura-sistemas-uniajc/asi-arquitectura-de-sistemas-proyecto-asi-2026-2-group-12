@@ -1,7 +1,7 @@
 # AulaViva · Plataforma educativa con evaluaciones en línea
 
 **Arquitectura de Sistemas · UNIAJC · Grupo 1**
-Integrantes: Jhon Zamora -  Alexander Baos  Manuel Luna
+Integrantes: Jhon Zamora -  Alexander Baos - Manuel Luna
 
 
 ## Arquitectura candidata
@@ -20,18 +20,17 @@ docker compose up -d --build
 docker compose ps           # api y db en (healthy)
 ```
 
-Abra http://localhost:8080. En EC2 se usa `PUERTO_WEB=80`. Guía completa: [MANUAL.md](MANUAL.md).
+Abrir http://localhost:8080. En EC2 se usa `PUERTO_WEB=80`. Guía completa: [MANUAL.md](MANUAL.md).
 
 ## Documentación
 
 | Documento | Contenido |
 |---|---|
 | [Contexto](docs/contexto.md) | El problema, quién lo sufre y qué pasa si el sistema cae |
-| [Requerimientos funcionales](docs/requerimientos.md) | Lo que hace la aplicación hoy |
-| [Requerimientos no funcionales](docs/rnf.md) | Ocho RNF cuantificados |
+| [Requerimientos funcionales](docs/requerimientos.md) | Funcionalidad |
+| [Requerimientos no funcionales](docs/rnf.md) | Ocho RNF |
 | [Preguntas problema](docs/pregunta_problema.md) | Decisiones de diseño del dominio |
 | [C1 Contexto](docs/arquitectura/c1-contexto.md) · [C2 Contenedores](docs/arquitectura/c2-contenedores.md) · [C3 Componentes](docs/arquitectura/c3-componentes.md) | Diagramas C4 |
 | [Despliegue](docs/arquitectura/despliegue.md) · [Red](docs/arquitectura/red.md) | VPC, subredes, grupo de seguridad y redes de Docker |
 | [ADR](docs/adr/) | Registros de decisión |
 | [Evidencia de despliegue](docs/despliegue.md) | Capturas del taller en AWS |
-

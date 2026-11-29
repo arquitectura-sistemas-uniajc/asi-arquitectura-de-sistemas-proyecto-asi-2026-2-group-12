@@ -6,12 +6,6 @@ Integrantes:
 - Jhon Zamora · GitHub: `JhonZamora02`
 - Manuel Luna · GitHub: `ManuelBeltranLuna`
 
-> Cada evaluación con su cupo, sin caídas el día del parcial.
-
-## Qué es
-
-Aplicación base (frontend, API y base de datos) que el grupo **ejecuta, segmenta en red, despliega en AWS y defiende**. El trabajo evaluado es la arquitectura, no la cantidad de código.
-
 ## Arquitectura candidata
 
 Un navegador entra por **Nginx**, el único componente con puerto publicado. Nginx sirve el frontend estático y reenvía `/api/` a una **API Node.js + Express** que vive en una red interna sin puertos publicados. La API escribe en **PostgreSQL 17**, que vive en otra red interna y guarda sus datos en un volumen. Las tres capas se separan con tres redes de Docker Compose (`publica`, `aplicacion`, `datos`), el equivalente a las tres capas de subredes de una VPC.

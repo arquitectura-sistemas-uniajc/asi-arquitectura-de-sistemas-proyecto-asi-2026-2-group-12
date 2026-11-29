@@ -20,3 +20,9 @@ Nginx 1.27 es el único contenedor con `ports`. Sirve los archivos estáticos de
 - (-) Nginx es un punto único de falla.
 - (-) Hoy solo escucha en HTTP (80). **Falta cifrado en tránsito**, requisito del Hito 2.
 - (-) Con más de una réplica de la API, Nginx debe recargarse para ver las nuevas direcciones (ver ADR-0006).
+
+## RNF que la justifica
+RNF-4 (un solo puerto expuesto) y RNF-1 (verificación de salud entre API).
+
+## Evento que obligaría a revertirla
+Si hace falta verificación de salud activa o más de una instancia del proxy: se cambia a HAProxy o a un balanceador de AWS.

@@ -24,3 +24,9 @@ La instancia debe estar en una red propia, con la menor superficie posible, sin 
 - (-) La instancia tiene IP pública. Solo HTTP y SSH la alcanzan, pero es menos estricto que una subred privada.
 - (-) Si el administrador cambia de red, la regla SSH deja de servir y hay que actualizarla.
 - (-) El puerto 80 va en claro hasta que se agregue TLS.
+
+## RNF que la justifica
+RNF-4 (puertos expuestos) y RNF-8 (sin NAT Gateway).
+
+## Evento que obligaría a revertirla
+Si se agrega una instancia de base de datos o el grupo dispone de crédito para un NAT Gateway: la instancia de aplicación pasa a una subred privada.

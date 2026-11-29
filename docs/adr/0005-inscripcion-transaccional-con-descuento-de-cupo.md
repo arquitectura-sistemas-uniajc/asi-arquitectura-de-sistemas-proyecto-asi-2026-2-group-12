@@ -19,3 +19,9 @@ Reto del proyecto: una inscripción confirmada nunca debe perderse, y un cupo no
 - (-) **Limitación:** la petición no lleva identificador. Si la API cae después del `COMMIT` y antes de responder, el estudiante reintenta y se **crea una segunda inscripción y se descuenta otro cupo**.
 - (-) Corrección propuesta: el cliente genera un identificador por inscripción y la tabla `registros` lo guarda con `UNIQUE`; el reintento responde `200` sin duplicar. Alternativa más simple: `UNIQUE (item_id, persona)`.
 - (-) La latencia de la respuesta incluye la escritura en la base.
+
+## RNF que la justifica
+RNF-6 (RPO ≤ 5 min: una inscripción confirmada no se pierde) y RNF-2 (p95 < 500 ms).
+
+## Evento que obligaría a revertirla
+Si el p95 de `POST /api/registros` supera 500 ms por la transacción, o si el sistema pasa a recibir respuestas de examen: se añade un identificador de solicitud único y, de ser necesario, una cola.

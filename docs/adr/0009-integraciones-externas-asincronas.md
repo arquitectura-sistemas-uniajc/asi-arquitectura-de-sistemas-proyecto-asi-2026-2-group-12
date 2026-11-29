@@ -13,10 +13,16 @@ El dominio depende de un sistema académico (matrícula) y de un servicio de cor
 
 ## Alternativas descartadas
 - **Llamadas síncronas:** un sistema externo lento bloquea al estudiante.
-- **Colas administradas (SQS, Amazon MQ):** costo y dependencia de servicios fuera del presupuesto.
+- **Colas administradas (SQS, Amazon MQ):** costo por hora y dependencia de servicios que empujan el total por encima del techo del RNF-8 (ADR-0010).
 
 ## Consecuencias
 - (+) La caída del correo o del sistema académico no afecta la inscripción.
 - (-) Consistencia eventual: las notas y correos pueden llegar tarde.
 - (-) Un contenedor más en una `t3.micro` de 1 GiB.
 - (-) Hay que monitorear el tamaño de la cola y los mensajes fallidos.
+
+## RNF que la justifica
+RNF-1 (disponibilidad en el pico) y RNF-2 (latencia).
+
+## Evento que obligaría a revertirla
+Si el sistema académico ofrece una API estable con p95 < 100 ms y el cliente acepta la dependencia síncrona, o si la cola no cabe en la memoria de la instancia.

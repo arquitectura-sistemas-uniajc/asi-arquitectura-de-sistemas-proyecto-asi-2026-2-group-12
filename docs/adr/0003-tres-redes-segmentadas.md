@@ -27,3 +27,9 @@ El proxy y la base no comparten red. `api` y `db` no tienen `ports`.
 - (-) La API tampoco puede descargar nada de internet.
 - (-) Depurar exige entrar a los contenedores.
 - (-) Es aislamiento lógico dentro de una máquina: no sustituye al grupo de seguridad (ADR-0007).
+
+## RNF que la justifica
+RNF-4 (la base de datos sin camino desde internet).
+
+## Evento que obligaría a revertirla
+Si la base se mueve a otra máquina o a una subred privada con instancia propia: las redes de Docker dejan de aislarla y se reemplazan por grupos de seguridad entre instancias.

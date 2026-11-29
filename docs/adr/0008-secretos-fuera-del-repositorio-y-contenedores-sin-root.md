@@ -28,3 +28,9 @@ El enunciado exige secretos fuera del repositorio, contenedores sin usuario root
 - (-) El `.env` en texto plano sigue siendo débil: en EC2 cualquiera con acceso SSH lo lee.
 - (-) Cada integrante y cada servidor crea su propio `.env`.
 - (-) Un `.env` o una llave `.pem` subidos por error quedan en el historial aunque se borren.
+
+## RNF que la justifica
+RNF-5 (0 secretos en el repositorio y 0 contenedores con root).
+
+## Evento que obligaría a revertirla
+Si se sube un secreto al repositorio o el repositorio se hace público: se rota la clave y se pasa a un gestor de secretos.

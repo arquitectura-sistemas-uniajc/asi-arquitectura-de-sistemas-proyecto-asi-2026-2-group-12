@@ -1,30 +1,8 @@
 # Diagrama de despliegue (AWS)
 
-```mermaid
-flowchart TB
-    usuario["Navegador del usuario"]
+![Diagrama de despliegue en AWS](despliegue.png)
 
-    subgraph aws["AWS · región us-east-2"]
-        igw["Internet Gateway"]
-        subgraph vpc["VPC aulaviva · 10.0.0.0/16"]
-            subgraph pub["Subred pública · zona us-east-2c"]
-                sg{{"Grupo de seguridad sg-aulaviva-web<br/>80 desde 0.0.0.0/0<br/>22 desde la IP del administrador"}}
-                subgraph ec2["EC2 t3.micro · Ubuntu 24.04 · Docker Compose"]
-                    proxy["proxy · Nginx<br/>puerto 80"]
-                    api["api · Node.js<br/>3000 sin publicar"]
-                    db[("db · PostgreSQL 17<br/>volumen datos")]
-                end
-            end
-            priv["Subred privada<br/>vacía por ahora, sin NAT"]
-        end
-    end
-
-    usuario -->|"HTTP 80"| igw
-    igw --> sg
-    sg --> proxy
-    proxy -->|"red aplicacion"| api
-    api -->|"red datos"| db
-```
+Fuente editable: [`despliegue.drawio`](despliegue.drawio) (abrir en [diagrams.net](https://app.diagrams.net)).
 
 ## Qué es cada pieza
 

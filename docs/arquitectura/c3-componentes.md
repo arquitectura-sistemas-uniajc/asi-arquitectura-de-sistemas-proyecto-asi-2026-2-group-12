@@ -2,32 +2,9 @@
 
 Contenedor detallado: **API** (`src/api/src`, Node.js + Express).
 
-```mermaid
-flowchart TB
-    nginx["Proxy Nginx<br/>reenvía /api/"]
+![C4 nivel 3: componentes de la API](c3-componentes.png)
 
-    subgraph api["Contenedor: API (Express)"]
-        salud["Ruta de salud<br/>GET /health<br/>GET /api/health"]
-        info["Ruta de información<br/>GET /api/info"]
-        lect["Rutas de lectura<br/>GET /api/items<br/>GET /api/resumen<br/>GET /api/registros"]
-        insc["Ruta de inscripción<br/>POST /api/registros<br/>Validación y transacción"]
-        dom["Reglas del dominio<br/>dominio.json<br/>textos y modo de la acción"]
-        pool["Módulo de conexión<br/>db.js · pool de pg<br/>DATABASE_URL por entorno"]
-    end
-
-    pg[("PostgreSQL<br/>tablas items y registros")]
-
-    nginx --> salud
-    nginx --> info
-    nginx --> lect
-    nginx --> insc
-    info --> dom
-    insc --> dom
-    salud --> pool
-    lect --> pool
-    insc --> pool
-    pool --> pg
-```
+Fuente editable: [`c3-componentes.drawio`](c3-componentes.drawio) (abrir en [diagrams.net](https://app.diagrams.net)).
 
 | Componente | Responsabilidad | Decisión |
 |---|---|---|

@@ -6,6 +6,12 @@ Integrantes:
 - Jhon Zamora · GitHub: `JhonZamora02`
 - Manuel Luna · GitHub: `ManuelBeltranLuna`
 
+> Cada evaluación con su cupo, sin caídas el día del parcial.
+
+## Qué es
+
+Aplicación base (frontend, API y base de datos) que el grupo **ejecuta, segmenta en red, despliega en AWS y defiende**. El trabajo evaluado es la arquitectura, no la cantidad de código.
+
 ## Arquitectura candidata
 
 Un navegador entra por **Nginx**, el único componente con puerto publicado. Nginx sirve el frontend estático y reenvía `/api/` a una **API Node.js + Express** que vive en una red interna sin puertos publicados. La API escribe en **PostgreSQL 17**, que vive en otra red interna y guarda sus datos en un volumen. Las tres capas se separan con tres redes de Docker Compose (`publica`, `aplicacion`, `datos`), el equivalente a las tres capas de subredes de una VPC.
@@ -30,11 +36,11 @@ Abra http://localhost:8080. En EC2 se usa `PUERTO_WEB=80`. Guía completa: [MANU
 |---|---|
 | [Contexto](docs/contexto.md) | El problema, quién lo sufre y qué pasa si el sistema cae |
 | [Requerimientos funcionales](docs/requerimientos.md) | Lo que hace la aplicación hoy |
-| [Requerimientos no funcionales](docs/rnf.md) | Ocho RNF cuantificados |
+| [Requerimientos no funcionales](docs/rnf.md) | Ocho RNF |
 | [Hoja de estimación](docs/hoja-de-estimacion.docx) · [Costos](docs/costos.md) | Cálculo de carga, almacenamiento y costo mensual del sistema completo en AWS |
 | [Preguntas problema](docs/pregunta_problema.md) | Decisiones de diseño del dominio |
-| [C1 Contexto](docs/arquitectura/c1-contexto.md) · [C2 Contenedores](docs/arquitectura/c2-contenedores.md) · [C3 Componentes](docs/arquitectura/c3-componentes.md) | Diagramas C4 |
-| [Diagrama de despliegue](docs/arquitectura/despliegue.md) · [Red](docs/arquitectura/red.md) | VPC, subredes, grupo de seguridad y redes de Docker |
+| [C1 Contexto](docs/arquitectura/c1-contexto.png) · [C2 Contenedores](docs/arquitectura/c2-contenedores.png) · [C3 Componentes](docs/arquitectura/c3-componentes.png) | Diagramas C4 |
+| [Diagrama de despliegue](docs/arquitectura/despliegue.png) · [Red](docs/arquitectura/red.png) | VPC, subredes, grupo de seguridad y redes de Docker |
 | [ADR](docs/adr/) | Registros de decisión |
 | [Evidencia de despliegue](docs/despliegue.md) | Capturas del taller en AWS |
 
